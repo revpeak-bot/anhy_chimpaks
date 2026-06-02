@@ -3,102 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dapr Nusantara — Katalog Kuliner</title>
+    <title>Anhy Chimpaks — Katalog Kuliner</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
                     },
                 }
             }
         }
     </script>
 
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- ============================================ -->
-    <!-- CUSTOM STYLES                                -->
-    <!-- ============================================ -->
     <style>
-        * {
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+        * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        /* ── Modal Transition ── */
+        #order-modal { transition: opacity 280ms ease; }
+        #order-modal.modal-hidden { opacity: 0; pointer-events: none; }
+        #order-modal.modal-visible { opacity: 1; }
+
+        #modal-box {
+            transition: opacity 280ms ease, transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
         }
+        #order-modal.modal-hidden #modal-box { opacity: 0; transform: scale(0.90) translateY(16px); }
+        #order-modal.modal-visible #modal-box { opacity: 1; transform: scale(1) translateY(0); }
 
-        /* --- Modal Transition --- */
-        .modal-overlay  { transition: opacity 300ms ease; }
-        .modal-content  { transition: opacity 300ms ease, transform 300ms ease; }
-
-        .modal-hidden .modal-overlay  { opacity: 0; pointer-events: none; }
-        .modal-hidden .modal-content  { opacity: 0; transform: scale(0.92) translateY(12px); }
-        .modal-visible .modal-overlay { opacity: 1; }
-        .modal-visible .modal-content { opacity: 1; transform: scale(1) translateY(0); }
-
-        /* --- Quantity Button Press --- */
-        .qty-btn:active { transform: scale(0.88); }
-        .qty-btn        { transition: transform 120ms ease, background-color 150ms ease, color 150ms ease; }
-
-        /* --- Quantity Number Pulse --- */
-        .qty-num { transition: transform 120ms ease; }
-
-        /* --- Food Card Hover --- */
+        /* ── Food Card ── */
         .food-card { transition: transform 300ms ease, box-shadow 300ms ease; }
-        .food-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -8px rgba(0,0,0,0.10); }
-
-        /* --- Image Zoom on Card Hover --- */
+        .food-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -10px rgba(234,88,12,0.15); }
         .food-card .img-wrap img { transition: transform 500ms ease; }
-        .food-card:hover .img-wrap img { transform: scale(1.07); }
+        .food-card:hover .img-wrap img { transform: scale(1.08); }
 
-        /* --- Staggered Fade-in --- */
+        /* ── Qty Button ── */
+        .qty-btn { transition: transform 120ms ease, background-color 150ms ease, color 150ms ease; }
+        .qty-btn:active { transform: scale(0.85); }
+        .qty-num { transition: transform 130ms ease; }
+
+        /* ── Staggered Fade-in ── */
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(24px); }
+            from { opacity: 0; transform: translateY(28px); }
             to   { opacity: 1; transform: translateY(0); }
         }
         .fade-in-up { animation: fadeInUp 0.45s ease forwards; opacity: 0; }
 
-        /* --- Scrollbar --- */
-        ::-webkit-scrollbar       { width: 6px; }
-        ::-webkit-scrollbar-track { background: #f5f5f5; }
-        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar       { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f5f5f4; }
+        ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
 
-        /* --- Line-clamp Fallback --- */
+        /* ── Line-clamp ── */
         .line-clamp-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+
+        /* ── Hero texture overlay ── */
+        .hero-pattern {
+            background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.06) 1px, transparent 1px),
+                              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
     </style>
 </head>
 
-<body class="font-sans bg-gray-50 text-gray-800 min-h-screen">
+<body class="font-sans bg-stone-50 text-gray-800 min-h-screen">
 
-    <!-- ============================================ -->
-    <!-- NAVIGASI / HEADER                            -->
-    <!-- ============================================ -->
-    <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-lg border-b border-gray-100/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- ── NAVIGASI ── -->
+    <nav class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Brand -->
                 <a href="#" class="flex items-center gap-2.5 group">
-                    <span class="text-2xl group-hover:scale-110 transition-transform duration-300">️👤</span>
-                    <span class="text-xl font-bold text-gray-900 tracking-tight">
+                    <span class="text-xl group-hover:scale-110 transition-transform duration-300">🍽️</span>
+                    <span class="text-lg font-extrabold text-gray-900 tracking-tight">
                         Anhy<span class="text-orange-500">Chimpaks</span>
                     </span>
                 </a>
                 <!-- Nav Links -->
-                <div class="flex items-center gap-1 sm:gap-2">
+                <div class="flex items-center gap-1">
                     <a href="#katalog"
                        class="px-3 py-2 text-sm font-medium text-gray-500 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-colors duration-200">
                         Katalog Menu
@@ -112,103 +107,119 @@
         </div>
     </nav>
 
-    <!-- ============================================ -->
-    <!-- HERO SECTION                                 -->
-    <!-- ============================================ -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-orange-500 via-orange-600 to-amber-600">
-        <!-- Decorative Blurs -->
-        <div class="absolute inset-0 pointer-events-none">
-            <div class="absolute -top-10 -left-10 w-56 h-56 bg-yellow-300 rounded-full blur-[100px] opacity-25"></div>
-            <div class="absolute -bottom-20 right-0 w-72 h-72 bg-red-400 rounded-full blur-[120px] opacity-20"></div>
+    <!-- ── HERO ── -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-orange-500 via-orange-600 to-amber-500 hero-pattern">
+        <!-- Decorative blobs -->
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div class="absolute -top-16 -left-16 w-64 h-64 bg-yellow-300 rounded-full blur-[110px] opacity-20"></div>
+            <div class="absolute -bottom-24 right-0 w-80 h-80 bg-red-500 rounded-full blur-[130px] opacity-15"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-orange-300 rounded-full blur-[150px] opacity-10"></div>
         </div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 text-center">
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.15]">
-                Welcome To<br>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+            <span class="inline-block px-4 py-1.5 bg-white/15 text-white/90 text-xs font-semibold uppercase tracking-widest rounded-full mb-5 border border-white/20">
+                Homemade & Fresh
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+                Selamat Datang di<br>
                 <span class="text-amber-200">Anhy Chimpaks</span>
             </h1>
-            <p class="mt-5 sm:mt-6 text-base sm:text-lg text-orange-100 max-w-xl mx-auto leading-relaxed">
-                Nikmati hidangan khas Nusantara yang diracik dengan resep turun‑temurun dan bahan‑bahan pilihan terbaik.
+            <p class="mt-5 text-base sm:text-lg text-orange-100/90 max-w-md mx-auto leading-relaxed">
+                Hidangan lezat diracik dengan resep pilihan dan bahan‑bahan terbaik. Pesan mudah via WhatsApp!
             </p>
             <a href="#katalog"
-               class="inline-flex items-center gap-2 mt-8 bg-white text-orange-600 font-semibold px-7 py-3.5 rounded-full hover:bg-amber-50 transition-colors duration-200 shadow-lg shadow-orange-800/20">
+               class="inline-flex items-center gap-2 mt-8 bg-white text-orange-600 font-bold px-7 py-3.5 rounded-full
+                      hover:bg-amber-50 active:scale-95 transition-all duration-200 shadow-xl shadow-orange-900/20">
                 Lihat Menu
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                 </svg>
             </a>
         </div>
     </section>
 
-    <!-- ============================================ -->
-    <!-- KATALOG MENU                                 -->
-    <!-- ============================================ -->
-    <section id="katalog" class="py-12 sm:py-16 lg:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
+    <!-- ── KATALOG MENU ── -->
+    <section id="katalog" class="py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
             <div class="text-center mb-10 sm:mb-14">
-                <span class="inline-block px-3 py-1 bg-orange-100 text-orange-600 text-[11px] font-semibold uppercase tracking-widest rounded-full mb-3">
+                <span class="inline-block px-3 py-1 bg-orange-100 text-orange-600 text-[11px] font-bold uppercase tracking-widest rounded-full mb-3">
                     Menu Pilihan
                 </span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
                     Katalog Menu Kami
                 </h2>
-                <p class="mt-3 text-gray-500 text-sm sm:text-base max-w-md mx-auto">
-                    Pilih hidangan favorit Anda dan pesan langsung melalui WhatsApp
+                <p class="mt-3 text-gray-500 text-sm sm:text-base max-w-sm mx-auto">
+                    Pilih hidangan favorit Anda dan pesan langsung via WhatsApp
                 </p>
             </div>
 
-            <!-- Product Grid — rendered by JavaScript -->
-            <div id="menu-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+            <!-- Grid — rendered by JS -->
+            <div id="menu-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6"></div>
+
+            <!-- Empty state (hidden by default) -->
+            <div id="menu-empty" class="hidden text-center py-20 text-gray-400">
+                <p class="text-4xl mb-3">🍽️</p>
+                <p class="text-sm">Menu belum tersedia.</p>
             </div>
         </div>
     </section>
 
-    <!-- ============================================ -->
-    <!-- PROFIL PEMILIK                               -->
-    <!-- ============================================ -->
-    <section id="profil" class="py-12 sm:py-16 lg:py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
+    <!-- ── PROFIL PEMILIK ── -->
+    <section id="profil" class="py-14 sm:py-20 bg-white border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
             <div class="text-center mb-10 sm:mb-14">
-                <span class="inline-block px-3 py-1 bg-amber-100 text-amber-700 text-[11px] font-semibold uppercase tracking-widest rounded-full mb-3">
+                <span class="inline-block px-3 py-1 bg-amber-100 text-amber-700 text-[11px] font-bold uppercase tracking-widest rounded-full mb-3">
                     Tentang Kami
                 </span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
                     Profil Pemilik
                 </h2>
             </div>
 
             <!-- Owner Card -->
-            <div class="max-w-2xl mx-auto">
-                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 sm:p-10 text-center border border-amber-100/80 shadow-sm">
-                    <!-- Profile Photo -->
+            <div class="max-w-xl mx-auto">
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-7 sm:p-10 text-center border border-amber-100 shadow-sm">
                     <img
                         src="https://assets.revpeak.web.id/profil%20ani.webp"
                         alt="Foto Bunda Ani"
                         class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover mx-auto ring-4 ring-white shadow-lg"
+                        onerror="this.src='https://ui-avatars.com/api/?name=Bunda+Ani&background=f97316&color=fff&size=128'"
                     >
-                    <!-- Name -->
-                    <h3 class="mt-5 text-xl sm:text-2xl font-bold text-gray-900">Bunda Ani</h3>
-                    <p class="text-orange-600 font-medium text-sm mt-1">Founder &amp; Head Chef</p>
-                    <!-- Bio -->
-                    <p class="mt-5 text-gray-600 text-sm sm:text-base leading-relaxed max-w-lg mx-auto">Saya Ani, pecinta rasa dan kecantikan. Di sini saya menawarkan berbagai menu makanan dan kecantikan untuk anda. Dijamin homemade & fresh. COD tersedia untuk area Desa Corp Sdn.Bhd.</p>
-                    <!-- Contact / Social -->
+                    <h3 class="mt-5 text-xl sm:text-2xl font-extrabold text-gray-900">Bunda Ani</h3>
+                    <p class="text-orange-600 font-semibold text-sm mt-1">Founder &amp; Head Chef</p>
+                    <p class="mt-4 text-gray-600 text-sm sm:text-base leading-relaxed max-w-md mx-auto">
+                        Saya Ani, pecinta rasa dan kecantikan. Di sini saya menawarkan berbagai menu makanan dan kecantikan untuk Anda.
+                        Dijamin <strong class="text-gray-800">homemade &amp; fresh</strong>. COD tersedia untuk area Desa Corp Sdn.Bhd.
+                    </p>
+
+                    <!-- Contacts -->
                     <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm">
                         <!-- Instagram -->
-                        <a href="#" class="inline-flex items-center gap-2 text-gray-600 hover:text-orange-600 transition-colors duration-200">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <a href="https://instagram.com/anhychimpaks" target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-2 text-gray-600 hover:text-orange-600 transition-colors duration-200 font-medium">
+                            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
                             @anhychimpaks
                         </a>
+
                         <!-- Location -->
-                        <span class="inline-flex items-center gap-2 text-gray-600">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                        <span class="inline-flex items-center gap-2 text-gray-600 font-medium">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                            </svg>
                             Sarawak, Mukah
                         </span>
+
                         <!-- WhatsApp -->
                         <a href="https://wa.me/601131477852" target="_blank" rel="noopener"
-                           class="inline-flex items-center gap-2 text-gray-600 hover:text-green-600 transition-colors duration-200">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                           class="inline-flex items-center gap-2 text-gray-600 hover:text-green-600 transition-colors duration-200 font-medium">
+                            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
                             +601131477852
                         </a>
                     </div>
@@ -217,28 +228,26 @@
         </div>
     </section>
 
-    <!-- ============================================ -->
-    <!-- FOOTER                                       -->
-    <!-- ============================================ -->
+    <!-- ── FOOTER ── -->
     <footer class="bg-gray-900 text-gray-400 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <p class="text-sm">&copy; 2026 Anhy Chimpaks. Semua hak dilindungi.</p>
             <p class="text-xs mt-2 text-gray-600">Dibuat dengan ❤️ untuk pecinta kuliner dan kecantikan</p>
         </div>
     </footer>
 
-    <!-- ============================================ -->
-    <!-- MODAL KONFIRMASI PESANAN                     -->
-    <!-- ============================================ -->
-    <div id="order-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <!-- ── MODAL KONFIRMASI PESANAN ── -->
+    <div id="order-modal"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-hidden"
+         role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <!-- Overlay -->
-        <div class="modal-overlay absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="hideModal()"></div>
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="modal-overlay"></div>
 
-        <!-- Content -->
-        <div class="modal-content relative bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 sm:p-8">
-            <!-- Icon -->
+        <!-- Box -->
+        <div id="modal-box" class="relative bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 sm:p-8">
+            <!-- Cart Icon -->
             <div class="mx-auto w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
                 </svg>
             </div>
@@ -251,136 +260,124 @@
                 sebanyak
                 <strong id="modal-item-qty" class="text-orange-600"></strong> porsi?
             </p>
-            <!-- Total Price -->
-            <div class="mt-4 bg-gray-50 rounded-xl p-3 text-center">
-                <span class="text-[11px] text-gray-400 uppercase tracking-widest font-medium">Total Harga</span>
-                <p id="modal-total-price" class="text-xl font-bold text-orange-600 mt-1"></p>
+            <!-- Total -->
+            <div class="mt-4 bg-orange-50 rounded-xl p-3 text-center">
+                <span class="text-[11px] text-orange-400 uppercase tracking-widest font-semibold">Total Harga</span>
+                <p id="modal-total-price" class="text-2xl font-extrabold text-orange-600 mt-0.5"></p>
             </div>
             <!-- Buttons -->
             <div class="mt-6 flex gap-3">
-                <button onclick="hideModal()"
+                <button id="btn-cancel"
                         class="flex-1 px-4 py-3 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 rounded-xl transition-colors duration-150">
                     Batal
                 </button>
-                <button onclick="redirectToWhatsApp()"
-                        class="flex-1 px-4 py-3 text-sm font-semibold text-white bg-green-500 hover:bg-green-600 active:bg-green-700 rounded-xl transition-colors duration-150 flex items-center justify-center gap-2 shadow-sm shadow-green-200">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    Ya, Pesan via WhatsApp
+                <button id="btn-confirm"
+                        class="flex-1 px-4 py-3 text-sm font-semibold text-white bg-green-500 hover:bg-green-600 active:bg-green-700
+                               rounded-xl transition-colors duration-150 flex items-center justify-center gap-2 shadow-sm shadow-green-200">
+                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    Pesan via WhatsApp
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ============================================ -->
-    <!-- JAVASCRIPT                                   -->
-    <!-- ============================================ -->
+    <!-- ── JAVASCRIPT ── -->
     <script>
     (function () {
         "use strict";
 
-        // =============================================
-        // 1. DATA MENU MAKANAN (Array of Objects)
-        //    Ubah / tambah menu di sini dengan mudah.
-        // =============================================
-        const menuData = [
-            {
-                id: 1,
-                nama: "Jalan Kote",
-                harga: 0,5,
-                gambar: "https://assets.revpeak.web.id/jalang%20kote.webp"
-            },
-            {
-                id: 2,
-                nama: "Bakso",
-                harga: 20000,
-                gambar: "https://assets.revpeak.web.id/bakso_ani.webp"
-            },
-        ];
-
-        // =============================================
-        // 2. KONFIGURASI
-        //    Ganti nomor WhatsApp di bawah dengan
-        //    nomor bisnis Anda (format: kode negara
-        //    tanpa +, contoh: 6281234567890).
-        // =============================================
+        /* ============================================================
+         * 1. KONFIGURASI
+         *    Ubah nomor WhatsApp dan data menu di sini.
+         * ============================================================ */
         const WHATSAPP_NUMBER = "601131477852";
 
-        // =============================================
-        // 3. STATE — jumlah porsi per item
-        // =============================================
-        const qtyMap = {};
-        menuData.forEach(item => { qtyMap[item.id] = 1; });
+        const menuData = [
+            { id: 1, nama: "Jalan Kote",  harga: 5,    gambar: "https://assets.revpeak.web.id/jalang%20kote.webp" },
+            { id: 2, nama: "Bakso",       harga: 2,    gambar: "https://assets.revpeak.web.id/bakso_ani.webp" },
+            { id: 3, nama: "Bakso Tahu",  harga: 2,    gambar: "https://assets.revpeak.web.id/bakso%20tahu.webp" },
+            { id: 4, nama: "Tahu Isi",    harga: 3.80, gambar: "https://assets.revpeak.web.id/tahu%20isi.jpg" },
+        ];
 
-        // Item yang sedang diproses di modal
+        /* ============================================================
+         * 2. STATE
+         * ============================================================ */
+        // Quantity map: { [id]: number }
+        const qtyMap = Object.fromEntries(menuData.map(item => [item.id, 1]));
+
+        // Item yang sedang dikonfirmasi di modal
         let currentOrder = null;
 
-        // =============================================
-        // 4. HELPER — Format Rupiah
-        // =============================================
-        function formatRupiah(n) {
-            return "Rm " + n.toLocaleString("id-ID");
+        /* ============================================================
+         * 3. HELPERS
+         * ============================================================ */
+        /** Format angka ke format "Rm X" */
+        function formatRM(n) {
+            return "Rm " + (Number.isInteger(n) ? n : n.toFixed(2));
         }
 
-        // =============================================
-        // 5. RENDER MENU KE DOM
-        // =============================================
+        /* ============================================================
+         * 4. RENDER KARTU MENU
+         * ============================================================ */
         function renderMenu() {
-            const grid = document.getElementById("menu-grid");
+            const grid  = document.getElementById("menu-grid");
+            const empty = document.getElementById("menu-empty");
             if (!grid) return;
 
-            grid.innerHTML = menuData.map((item, i) => `
-                <div class="food-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100/80 fade-in-up"
-                     style="animation-delay:${i * 70}ms">
+            if (!menuData.length) {
+                grid.classList.add("hidden");
+                empty.classList.remove("hidden");
+                return;
+            }
 
+            grid.innerHTML = menuData.map((item, i) => `
+                <div class="food-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 fade-in-up"
+                     style="animation-delay:${i * 70}ms">
                     <!-- Foto Produk (rasio 1:1) -->
                     <div class="img-wrap overflow-hidden bg-gray-100">
-                        <img  src="${item.gambar}"
-                              alt="${item.nama}"
-                              class="w-full aspect-square object-cover"
-                              loading="lazy"
-                              onerror="this.src='https://picsum.photos/seed/fallback${item.id}/400/400.jpg'">
+                        <img src="${item.gambar}"
+                             alt="${item.nama}"
+                             class="w-full aspect-square object-cover"
+                             loading="lazy"
+                             onerror="this.src='https://picsum.photos/seed/food${item.id}/400/400'">
                     </div>
-
-                    <!-- Info Produk -->
+                    <!-- Info -->
                     <div class="p-3 sm:p-4 flex flex-col">
-
-                        <!-- Nama Makanan -->
-                        <h3 class="font-bold text-sm sm:text-base text-gray-900 leading-snug line-clamp-2">
+                        <h3 class="font-bold text-sm sm:text-base text-gray-900 leading-snug line-clamp-2 min-h-[2.5rem]">
                             ${item.nama}
                         </h3>
-
                         <!-- Quantity Counter -->
-                        <div class="flex items-center justify-between mt-3 bg-gray-50 rounded-xl p-1 select-none">
-                            <button data-action="minus"  data-id="${item.id}"
-                                    class="qty-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg bg-white shadow-sm text-gray-500 hover:bg-orange-50 hover:text-orange-600 font-bold text-base"
-                                    aria-label="Kurangi porsi">
-                                −
-                            </button>
+                        <div class="flex items-center justify-between mt-3 bg-stone-50 rounded-xl p-1 select-none">
+                            <button data-action="minus" data-id="${item.id}"
+                                    class="qty-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg bg-white shadow-sm
+                                           text-gray-500 hover:bg-orange-50 hover:text-orange-600 font-bold text-lg"
+                                    aria-label="Kurangi porsi">−</button>
                             <span id="qty-${item.id}"
-                                  class="qty-num text-sm sm:text-base font-semibold text-gray-900 min-w-[2rem] text-center">
+                                  class="qty-num text-sm sm:text-base font-bold text-gray-900 min-w-[2rem] text-center">
                                 ${qtyMap[item.id]}
                             </span>
-                            <button data-action="plus"   data-id="${item.id}"
-                                    class="qty-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg bg-white shadow-sm text-gray-500 hover:bg-orange-50 hover:text-orange-600 font-bold text-base"
-                                    aria-label="Tambah porsi">
-                                +
-                            </button>
+                            <button data-action="plus" data-id="${item.id}"
+                                    class="qty-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg bg-white shadow-sm
+                                           text-gray-500 hover:bg-orange-50 hover:text-orange-600 font-bold text-lg"
+                                    aria-label="Tambah porsi">+</button>
                         </div>
-
-                        <!-- Tombol Harga / CTA -->
-                        <button data-action="order"  data-id="${item.id}"
-                                class="w-full mt-3 py-2.5 sm:py-3 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-semibold text-sm sm:text-base rounded-xl transition-colors duration-150 shadow-sm shadow-orange-200 cursor-pointer">
-                            ${formatRupiah(item.harga)}
+                        <!-- CTA / Harga -->
+                        <button data-action="order" data-id="${item.id}"
+                                class="w-full mt-3 py-2.5 sm:py-3 bg-orange-500 hover:bg-orange-600 active:bg-orange-700
+                                       text-white font-bold text-sm sm:text-base rounded-xl transition-colors duration-150
+                                       shadow-sm shadow-orange-200/60 cursor-pointer">
+                            ${formatRM(item.harga)}
                         </button>
                     </div>
                 </div>
             `).join("");
         }
 
-        // =============================================
-        // 6. EVENT DELEGATION — klik grid
-        //    Satu listener untuk semua tombol di grid
-        // =============================================
+        /* ============================================================
+         * 5. EVENT DELEGATION — satu listener untuk seluruh grid
+         * ============================================================ */
         function initGridEvents() {
             const grid = document.getElementById("menu-grid");
             if (!grid) return;
@@ -389,110 +386,108 @@
                 const btn = e.target.closest("[data-action]");
                 if (!btn) return;
 
-                const id   = Number(btn.dataset.id);
+                const id     = Number(btn.dataset.id);
                 const action = btn.dataset.action;
 
-                if (action === "minus")  changeQty(id, -1);
-                if (action === "plus")   changeQty(id,  1);
-                if (action === "order")  showModal(id);
+                if (action === "minus") changeQty(id, -1);
+                if (action === "plus")  changeQty(id,  1);
+                if (action === "order") showModal(id);
             });
         }
 
-        // =============================================
-        // 7. UBAH JUMLAH PORSI
-        // =============================================
+        /* ============================================================
+         * 6. UBAH JUMLAH PORSI
+         * ============================================================ */
         function changeQty(id, delta) {
             const next = qtyMap[id] + delta;
-            if (next < 1 || next > 99) return;       // batas wajar
+            if (next < 1 || next > 99) return;
 
             qtyMap[id] = next;
 
-            // Update tampilan tanpa re-render seluruh grid
             const el = document.getElementById("qty-" + id);
-            if (el) {
-                el.textContent = next;
-                // Animasi pulse kecil
-                el.style.transform = "scale(1.25)";
-                setTimeout(() => { el.style.transform = "scale(1)"; }, 130);
-            }
+            if (!el) return;
+
+            el.textContent = next;
+            // Pulse animasi kecil
+            el.style.transform = "scale(1.3)";
+            setTimeout(() => { el.style.transform = "scale(1)"; }, 130);
         }
 
-        // =============================================
-        // 8. MODAL — Tampilkan
-        // =============================================
+        /* ============================================================
+         * 7. MODAL — tampilkan
+         * ============================================================ */
         function showModal(id) {
             const item = menuData.find(m => m.id === id);
             if (!item) return;
 
             const qty   = qtyMap[id];
             const total = item.harga * qty;
-
             currentOrder = { ...item, qty, total };
 
-            // Isi konten modal
             document.getElementById("modal-item-name").textContent  = item.nama;
             document.getElementById("modal-item-qty").textContent   = qty;
-            document.getElementById("modal-total-price").textContent = formatRupiah(total);
+            document.getElementById("modal-total-price").textContent = formatRM(total);
 
-            // Tampilkan modal
             const modal = document.getElementById("order-modal");
             modal.classList.remove("modal-hidden");
             modal.classList.add("modal-visible");
-
-            // Kunci scroll body
             document.body.style.overflow = "hidden";
         }
 
-        // =============================================
-        // 9. MODAL — Sembunyikan
-        // =============================================
-        window.hideModal = function () {
+        /* ============================================================
+         * 8. MODAL — sembunyikan
+         * ============================================================ */
+        function hideModal() {
             const modal = document.getElementById("order-modal");
             modal.classList.remove("modal-visible");
             modal.classList.add("modal-hidden");
-
             document.body.style.overflow = "";
             currentOrder = null;
-        };
+        }
 
-        // =============================================
-        // 10. REDIRECT KE WHATSAPP
-        // =============================================
-        window.redirectToWhatsApp = function () {
+        /* ============================================================
+         * 9. REDIRECT KE WHATSAPP
+         * ============================================================ */
+        function redirectToWhatsApp() {
             if (!currentOrder) return;
 
             const { nama, qty, total } = currentOrder;
-
-            // Template pesan yang rapi
             const pesan =
                 "Halo, saya ingin memesan:\n\n" +
                 "📦 Menu  : " + nama + "\n" +
                 "🔢 Jumlah: " + qty + " porsi\n" +
-                "💰 Total : " + formatRupiah(total) + "\n\n" +
+                "💰 Total : " + formatRM(total) + "\n\n" +
                 "Mohon konfirmasi ketersediaan pesanan ini. Terima kasih! 🙏";
 
-            const waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(pesan);
+            window.open(
+                "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(pesan),
+                "_blank",
+                "noopener,noreferrer"
+            );
 
-            // Buka di tab baru
-            window.open(waUrl, "_blank", "noopener");
+            hideModal();
+        }
 
-            // Tutup modal
-            window.hideModal();
-        };
+        /* ============================================================
+         * 10. EVENT LISTENERS — modal buttons & keyboard
+         * ============================================================ */
+        function initModalEvents() {
+            document.getElementById("modal-overlay").addEventListener("click", hideModal);
+            document.getElementById("btn-cancel").addEventListener("click", hideModal);
+            document.getElementById("btn-confirm").addEventListener("click", redirectToWhatsApp);
 
-        // =============================================
-        // 11. TUTUP MODAL DENGAN ESC
-        // =============================================
-        document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") window.hideModal();
-        });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") hideModal();
+            });
+        }
 
-        // =============================================
-        // 12. INISIALISASI
-        // =============================================
+        /* ============================================================
+         * 11. INIT
+         * ============================================================ */
         document.addEventListener("DOMContentLoaded", function () {
             renderMenu();
             initGridEvents();
+            initModalEvents();
         });
 
     })();
